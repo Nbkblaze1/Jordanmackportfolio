@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Mack — Growth Marketing & Content Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --off-black: #111111;
+    --dark: #161616;
+    --cream: #e8e4d9;
+    --warm-white: #f5f2eb;
+    --accent: #c8ff47;
+    --mid: #666;
+    --border: rgba(232,228,217,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: 0.35;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    border-color: var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.12em;
+    color: var(--cream); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-cta {
+    color: var(--black) !important;
+    background: var(--accent);
+    padding: 10px 20px; border-radius: 2px;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85 !important; }
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block; width: 24px; height: 1.5px;
+    background: var(--cream); transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed; inset: 0; z-index: 99;
+    background: rgba(10,10,10,0.98);
+    flex-direction: column; justify-content: center; align-items: center; gap: 40px;
+    backdrop-filter: blur(20px);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; letter-spacing: 0.06em;
+    color: var(--cream); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+  .mobile-menu .m-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--black); background: var(--accent);
+    padding: 16px 40px; border-radius: 2px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    filter: brightness(0.22) contrast(1.1);
+  }
+  .hero-bg-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top,
+      rgba(10,10,10,1) 0%,
+      rgba(10,10,10,0.65) 45%,
+      rgba(10,10,10,0.25) 100%);
+  }
+  .hero-badge {
+    position: absolute; top: 50%; left: 48px;
+    transform: translateY(-50%); z-index: 2;
+    opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+  }
+  .hero-badge-inner {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(10,10,10,0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(232,228,217,0.15);
+    border-radius: 4px; padding: 10px 18px;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .hero-badge-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(232,228,217,0.7);
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+    opacity: 0; animation: fadeUp 0.7s 0.25s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 13vw, 172px);
+    line-height: 0.92; letter-spacing: -0.01em;
+    color: var(--warm-white);
+    opacity: 0; animation: fadeUp 0.7s 0.38s forwards;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1.5px var(--cream);
+    color: transparent;
+  }
+  .hero-sub {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 36px; gap: 40px;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-desc {
+    max-width: 420px; font-size: 15px; line-height: 1.75;
+    color: rgba(232,228,217,0.6);
+  }
+  .hero-desc strong { color: var(--cream); font-weight: 500; }
+  .hero-cta-group { display: flex; gap: 12px; flex-shrink: 0; }
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--black); background: var(--accent);
+    padding: 14px 28px; border-radius: 2px;
+    text-decoration: none; transition: opacity 0.2s; white-space: nowrap;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--cream); background: transparent;
+    border: 1px solid var(--border);
+    padding: 14px 28px; border-radius: 2px;
+    text-decoration: none; transition: border-color 0.2s; white-space: nowrap;
+  }
+  .btn-secondary:hover { border-color: rgba(232,228,217,0.4); }
+
+  /* ─── TICKER ─── */
+  .ticker-wrap {
+    position: relative; z-index: 2;
+    margin-top: 40px;
+    background: var(--accent);
+    height: 40px; overflow: hidden;
+    display: flex; align-items: center;
+    margin-left: -48px; margin-right: -48px;
+  }
+  .ticker-inner {
+    display: flex; white-space: nowrap;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--black); padding: 0 28px;
+  }
+  .ticker-item::after { content: '✦'; margin-left: 28px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 48px; border-top: 1px solid var(--border); }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 56px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::before {
+    content: ''; display: inline-block;
+    width: 28px; height: 1px; background: var(--accent);
+  }
+
+  /* ─── STATS ─── */
+  .stats-section { background: var(--dark); }
+  .stats-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5.5vw, 72px); line-height: 1;
+    color: var(--warm-white); max-width: 600px; margin-bottom: 64px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: var(--border);
+  }
+  .stat-card {
+    background: var(--off-black); padding: 48px 40px;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; width: 0%; height: 2px;
+    background: var(--accent);
+    transition: width 1.4s cubic-bezier(0.23,1,0.32,1);
+  }
+  .stat-card.bar-in::after { width: 100%; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px); line-height: 1;
+    color: var(--warm-white);
+    display: flex; align-items: baseline; gap: 2px;
+  }
+  .stat-suf { font-family: 'Bebas Neue', sans-serif; font-size: 0.52em; color: var(--accent); }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--mid); margin-top: 10px;
+  }
+  .stat-detail { font-size: 12px; color: rgba(232,228,217,0.3); margin-top: 6px; line-height: 1.5; }
+
+  /* ─── GRAPH ─── */
+  .graph-section { background: var(--black); }
+  .graph-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .graph-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(34px, 4.5vw, 58px); line-height: 1.05;
+    color: var(--warm-white); margin-bottom: 20px;
+  }
+  .graph-content p { font-size: 14px; line-height: 1.8; color: rgba(232,228,217,0.55); margin-bottom: 36px; }
+  .metric-rows { display: flex; flex-direction: column; gap: 18px; }
+  .metric-row { display: flex; flex-direction: column; gap: 7px; }
+  .metric-row-top { display: flex; justify-content: space-between; }
+  .metric-name {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid);
+  }
+  .metric-val { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--cream); }
+  .metric-bar-bg { height: 2px; background: rgba(232,228,217,0.08); border-radius: 2px; overflow: hidden; }
+  .metric-bar-fill {
+    height: 100%; background: var(--accent); border-radius: 2px; width: 0%;
+    transition: width 1.8s cubic-bezier(0.23,1,0.32,1);
+  }
+  .metric-bar-fill.ig { background: linear-gradient(90deg,#e1306c,#f77737); }
+  .metric-bar-fill.fb { background: #1877f2; }
+
+  .ig-card {
+    background: #111; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 28px;
+  }
+  .ig-card-title { font-size: 13px; color: #fff; font-weight: 600; margin-bottom: 2px; }
+  .ig-card-period { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 20px; }
+  .ig-big-num { font-size: 38px; font-weight: 700; color: #fff; }
+  .ig-change { font-size: 12px; color: #4caf50; font-weight: 600; margin-bottom: 20px; }
+  svg.ig-svg { width: 100%; overflow: visible; display: block; }
+  .ig-legend { display: flex; gap: 18px; margin-top: 14px; }
+  .ig-leg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(255,255,255,0.55); }
+  .ig-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ─── VIDEO ─── */
+  .video-section { background: var(--dark); }
+  .video-intro {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: end; margin-bottom: 56px;
+  }
+  .video-intro h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5.5vw, 72px); line-height: 0.95;
+    color: var(--warm-white);
+  }
+  .video-intro p { font-size: 14px; line-height: 1.8; color: rgba(232,228,217,0.55); }
+  .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
+  .yt-card { background: #000; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+  .yt-thumb-link { display: block; position: relative; aspect-ratio: 16/9; overflow: hidden; }
+  .yt-thumb-link img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .yt-card:hover .yt-thumb-link img { transform: scale(1.03); }
+  .yt-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.2); transition: background 0.3s; }
+  .yt-card:hover .yt-overlay { background: rgba(0,0,0,0.05); }
+  .yt-play {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.25s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .yt-play svg { margin-left: 3px; }
+  .yt-card:hover .yt-play { transform: translate(-50%,-50%) scale(1.1); }
+  .yt-label {
+    padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .yt-label span { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
+  .platform-tag {
+    background: rgba(200,255,71,0.1); color: var(--accent);
+    font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 2px;
+  }
+
+  /* ─── REELS ─── */
+  .reels-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 18px; }
+  .reels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .reel-card {
+    position: relative; border-radius: 8px; overflow: hidden;
+    aspect-ratio: 9/16; background: #111;
+    border: 1px solid var(--border); display: block; text-decoration: none;
+    transition: transform 0.28s cubic-bezier(0.23,1,0.32,1), border-color 0.25s;
+  }
+  .reel-card:hover { transform: translateY(-5px) scale(1.01); border-color: rgba(200,255,71,0.45); }
+  .reel-card img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .reel-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.4) 100%);
+  }
+  .reel-top {
+    position: absolute; top: 12px; left: 12px; right: 12px; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .reel-views {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #fff;
+    background: rgba(0,0,0,0.55); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .reel-ig-icon {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(0,0,0,0.55); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .reel-ig-icon svg { width: 14px; height: 14px; fill: #fff; }
+  .reel-bottom {
+    position: absolute; bottom: 14px; left: 14px; right: 14px; z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .reel-play {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+    background: var(--accent); color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; transition: transform 0.2s;
+  }
+  .reel-card:hover .reel-play { transform: scale(1.1); }
+  .reel-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .reel-title { font-size: 12px; font-weight: 500; color: #fff; line-height: 1.3; }
+  .reel-sub { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); }
+
+  /* ─── CASE STUDY ─── */
+  .case-section { background: var(--black); }
+  .case-header { display: grid; grid-template-columns: 1fr 2fr; gap: 72px; align-items: end; margin-bottom: 64px; }
+  .case-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 64px); line-height: 0.95; color: var(--warm-white);
+  }
+  .case-desc { font-size: 14px; line-height: 1.8; color: rgba(232,228,217,0.55); margin-bottom: 20px; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid); border: 1px solid var(--border); padding: 6px 12px; border-radius: 2px;
+  }
+  .case-metrics {
+    background: var(--dark); border: 1px solid var(--border); border-radius: 4px; padding: 40px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  }
+  .case-metric { padding: 20px 28px; border-right: 1px solid var(--border); }
+  .case-metric:last-child { border-right: none; }
+  .case-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; color: var(--warm-white); }
+  .case-suf { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--accent); }
+  .case-mlabel { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); margin-top: 8px; }
+  .case-change { font-size: 11px; color: #4caf50; margin-top: 4px; font-family: 'DM Mono', monospace; }
+  .case-timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); margin-top: 40px; }
+  .tl-item { background: var(--off-black); padding: 36px; }
+  .tl-phase { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .tl-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--warm-white); margin-bottom: 10px; }
+  .tl-desc { font-size: 13px; line-height: 1.7; color: rgba(232,228,217,0.45); }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-section { background: var(--dark); }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); }
+  .exp-item {
+    background: var(--off-black); padding: 44px;
+    position: relative; overflow: hidden;
+  }
+  .exp-item::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0%;
+    background: var(--accent);
+    transition: height 0.9s cubic-bezier(0.23,1,0.32,1);
+  }
+  .exp-item.bar-in::before { height: 100%; }
+  .exp-period { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); margin-bottom: 16px; }
+  .exp-role { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--warm-white); line-height: 1; margin-bottom: 4px; }
+  .exp-company { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 20px; }
+  .exp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .exp-list li { font-size: 13px; line-height: 1.65; color: rgba(232,228,217,0.45); padding-left: 16px; position: relative; }
+  .exp-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 2px; }
+
+  /* ─── CLIENTS ─── */
+  .clients-section { background: var(--black); overflow: hidden; }
+  .clients-hed { font-family: 'Bebas Neue', sans-serif; font-size: clamp(28px, 3.5vw, 46px); color: var(--warm-white); margin-bottom: 48px; }
+  .marquee-wrap { overflow: hidden; margin-bottom: 12px; }
+  .marquee-inner { display: flex; white-space: nowrap; animation: marquee 20s linear infinite; }
+  .marquee-inner.rev { animation-direction: reverse; animation-duration: 26s; }
+  .client-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 4.5vw, 60px); letter-spacing: 0.04em;
+    padding: 0 36px; color: rgba(232,228,217,0.12);
+    transition: color 0.2s; white-space: nowrap; cursor: default;
+  }
+  .client-name:hover { color: rgba(232,228,217,0.5); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── CONTACT ─── */
+  .contact-section { background: var(--dark); text-align: center; padding: 140px 48px; border-top: 1px solid var(--border); }
+  .contact-eye { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
+  .contact-hed {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 10vw, 136px); line-height: 0.9;
+    color: var(--warm-white); margin-bottom: 40px;
+  }
+  .contact-hed .outline { -webkit-text-stroke: 1.5px var(--cream); color: transparent; }
+  .contact-email {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 14px;
+    letter-spacing: 0.06em; color: var(--cream); text-decoration: none;
+    border-bottom: 1px solid rgba(232,228,217,0.25); padding-bottom: 4px;
+    margin-bottom: 44px; transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-email:hover { color: var(--accent); border-color: var(--accent); }
+  .contact-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 28px 48px; background: var(--black);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  footer span { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero { padding: 0 24px 64px; }
+    .hero-badge { left: 24px; top: 40%; }
+    .hero-title { font-size: clamp(64px, 17vw, 110px); }
+    .hero-sub { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .hero-cta-group { width: 100%; }
+    .btn-primary, .btn-secondary { flex: 1; text-align: center; padding: 14px 16px; }
+    .ticker-wrap { margin-left: -24px; margin-right: -24px; }
+
+    section { padding: 72px 24px; }
+
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat-card { padding: 32px 24px; }
+
+    .graph-wrapper { grid-template-columns: 1fr; gap: 48px; }
+
+    .video-intro { grid-template-columns: 1fr; gap: 24px; }
+    .video-grid { grid-template-columns: 1fr; }
+    .reels-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .case-header { grid-template-columns: 1fr; gap: 28px; }
+    .case-metrics { grid-template-columns: 1fr 1fr; padding: 24px 20px; }
+    .case-metric { padding: 16px 18px; border-right: none; border-bottom: 1px solid var(--border); }
+    .case-metric:nth-child(odd) { border-right: 1px solid var(--border); }
+    .case-metric:nth-last-child(-n+2) { border-bottom: none; }
+    .case-timeline { grid-template-columns: 1fr; }
+
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-item { padding: 32px 28px; }
+
+    .contact-section { padding: 100px 24px; }
+    footer { padding: 24px; flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 540px) {
+    .hero-title { font-size: clamp(56px, 20vw, 88px); }
+    .stats-grid { grid-template-columns: 1fr; }
+    .reels-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+    .case-metrics { grid-template-columns: 1fr; }
+    .case-metric { border-right: none !important; border-bottom: 1px solid var(--border); }
+    .case-metric:last-child { border-bottom: none; }
+    .contact-hed { font-size: clamp(52px, 16vw, 80px); }
+    .contact-btns { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; max-width: 280px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">JM</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#case-study">Case Study</a>
+    <a href="#experience">Experience</a>
+    <a href="https://calendly.com/jordanmack230/30min" target="_blank" class="nav-cta">Book a Call</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work" onclick="toggleMenu()">Work</a>
+  <a href="#case-study" onclick="toggleMenu()">Case Study</a>
+  <a href="#experience" onclick="toggleMenu()">Experience</a>
+  <a href="https://calendly.com/jordanmack230/30min" target="_blank" class="m-cta" onclick="toggleMenu()">Book a Call</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero" style="border-top:none;padding-top:0;">
+  <div class="hero-bg">
+    <img src="images/nasdaq-hero.jpg" alt="Jordan Mack at Nasdaq IPO Bell Day" loading="eager"/>
+    <div class="hero-bg-grad"></div>
+  </div>
+  <div class="hero-badge">
+    <div class="hero-badge-inner">
+      <div class="hero-badge-dot"></div>
+      <span class="hero-badge-text">Nasdaq IPO Bell Day · VenHub</span>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Growth Marketing & Content Strategy — Los Angeles</div>
+    <h1 class="hero-title">Jordan<br><span class="outline">Mack</span></h1>
+    <div class="hero-sub">
+      <p class="hero-desc">
+        <strong>15+ years turning attention into outcomes.</strong><br>
+        From viral organic content to $2M fundraising campaigns — I build the systems that make brands impossible to ignore.
+      </p>
+      <div class="hero-cta-group">
+        <a href="https://calendly.com/jordanmack230/30min" target="_blank" class="btn-primary">Book a Call</a>
+        <a href="#work" class="btn-secondary">See Work ↓</a>
+      </div>
+    </div>
+    <div class="ticker-wrap">
+      <div class="ticker-inner">
+        <span class="ticker-item">10M+ Organic Impressions</span>
+        <span class="ticker-item">$2M Raised in 14 Days</span>
+        <span class="ticker-item">4M+ Video Views</span>
+        <span class="ticker-item">15,226 New Followers</span>
+        <span class="ticker-item">4,662% Engagement Growth</span>
+        <span class="ticker-item">Instagram Reels ↑ 11,462%</span>
+        <span class="ticker-item">MOTH Agency Founder</span>
+        <span class="ticker-item">VenHub Marketing Director</span>
+        <span class="ticker-item">10M+ Organic Impressions</span>
+        <span class="ticker-item">$2M Raised in 14 Days</span>
+        <span class="ticker-item">4M+ Video Views</span>
+        <span class="ticker-item">15,226 New Followers</span>
+        <span class="ticker-item">4,662% Engagement Growth</span>
+        <span class="ticker-item">Instagram Reels ↑ 11,462%</span>
+        <span class="ticker-item">MOTH Agency Founder</span>
+        <span class="ticker-item">VenHub Marketing Director</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section" id="stats">
+  <div class="section-label">Impact by Numbers</div>
+  <h2 class="stats-headline fade-in">Numbers that speak before I do.</h2>
+  <div class="stats-grid">
+    <div class="stat-card fade-in">
+      <div class="stat-num"><span class="counter" data-target="10">0</span><span class="stat-suf">M+</span></div>
+      <div class="stat-label">Organic Impressions</div>
+      <div class="stat-detail">Facebook + Instagram, Mar–Dec 2025 at VenHub</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-num"><span class="counter" data-target="2">0</span><span class="stat-suf">M</span></div>
+      <div class="stat-label">Raised in 14 Days</div>
+      <div class="stat-detail">Meta paid social + email lifecycle reactivation</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-num"><span class="counter" data-target="4">0</span><span class="stat-suf">M+</span></div>
+      <div class="stat-label">Video Views</div>
+      <div class="stat-detail">Organic short-form across Reels & Facebook</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-num"><span class="counter" data-target="4662">0</span><span class="stat-suf">%</span></div>
+      <div class="stat-label">Engagement Growth</div>
+      <div class="stat-detail">51,572 total engagements vs. prior period</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-num"><span class="counter" data-target="15226">0</span></div>
+      <div class="stat-label">Net New Followers</div>
+      <div class="stat-detail">2,963% growth — Instagram led at +4,090%</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-num"><span class="counter" data-target="15">0</span><span class="stat-suf">+</span></div>
+      <div class="stat-label">Years in Creative</div>
+      <div class="stat-detail">Video production → strategy → growth</div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAPH -->
+<section class="graph-section" id="work">
+  <div class="section-label">Profile Performance</div>
+  <div class="graph-wrapper">
+    <div class="graph-content fade-in">
+      <h2>Audience growth that compounds.</h2>
+      <p>At VenHub I took the social presence from flat to fully alive — an Instagram-first content engine that drove 33K+ followers and 10M+ impressions in under a year.</p>
+      <div class="metric-rows">
+        <div class="metric-row">
+          <div class="metric-row-top"><span class="metric-name">Instagram Follower Growth</span><span class="metric-val">+4,090%</span></div>
+          <div class="metric-bar-bg"><div class="metric-bar-fill ig" data-w="95"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-row-top"><span class="metric-name">Instagram Reel Views</span><span class="metric-val">+11,462%</span></div>
+          <div class="metric-bar-bg"><div class="metric-bar-fill ig" data-w="100"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-row-top"><span class="metric-name">Facebook Impressions</span><span class="metric-val">+243%</span></div>
+          <div class="metric-bar-bg"><div class="metric-bar-fill fb" data-w="56"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-row-top"><span class="metric-name">Total Engagements</span><span class="metric-val">+4,662%</span></div>
+          <div class="metric-bar-bg"><div class="metric-bar-fill" data-w="88"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-row-top"><span class="metric-name">Engagement Rate</span><span class="metric-val">+823%</span></div>
+          <div class="metric-bar-bg"><div class="metric-bar-fill" data-w="70"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="ig-card">
+        <div class="ig-card-title">venhub.ai — Audience Growth</div>
+        <div class="ig-card-period">Mar 1, 2025 — Jan 18, 2026</div>
+        <div class="ig-big-num" id="igCount">0</div>
+        <div class="ig-change">↑ 4,090.2% vs. prior period</div>
+        <svg class="ig-svg" viewBox="0 0 300 110">
+          <defs>
+            <linearGradient id="aG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e1306c" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#e1306c" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="lG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fcaf45"/>
+              <stop offset="50%" stop-color="#e1306c"/>
+              <stop offset="100%" stop-color="#833ab4"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#aG)" opacity="0.35"
+            d="M0,105 L30,103 L60,101 L90,90 L120,58 L150,46 L180,28 L210,18 L240,32 L270,42 L300,47 L300,110 L0,110 Z"/>
+          <path id="igLine" fill="none" stroke="url(#lG)" stroke-width="2.5" stroke-linecap="round"
+            d="M0,105 L30,103 L60,101 L90,90 L120,58 L150,46 L180,28 L210,18 L240,32 L270,42 L300,47"
+            stroke-dasharray="600" stroke-dashoffset="600"/>
+        </svg>
+        <div class="ig-legend">
+          <div class="ig-leg"><div class="ig-dot" style="background:linear-gradient(135deg,#fcaf45,#e1306c)"></div>Instagram</div>
+          <div class="ig-leg"><div class="ig-dot" style="background:#1877f2"></div>Facebook</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section" id="video">
+  <div class="section-label">Content Portfolio</div>
+  <div class="video-intro">
+    <h2 class="fade-in">Long-form.<br>Short-form.<br>All results.</h2>
+    <p class="fade-in">From Nasdaq IPO bell-day coverage to viral Reels hitting millions of views — I direct, produce, and distribute content that builds brands and drives action.</p>
+  </div>
+  <div class="video-grid fade-in">
+    <div class="yt-card">
+      <a href="https://youtu.be/xvRPD7u-rrM" target="_blank" class="yt-thumb-link">
+        <img src="images/thumb-nasdaq.jpg" alt="VenHub Rings Nasdaq Bell" loading="lazy"/>
+        <div class="yt-overlay"></div>
+        <div class="yt-play"><svg viewBox="0 0 24 24" fill="#000" width="26" height="26"><path d="M8 5v14l11-7z"/></svg></div>
+      </a>
+      <div class="yt-label">
+        <span>VenHub Rings Nasdaq Bell</span>
+        <span class="platform-tag">YouTube</span>
+      </div>
+    </div>
+    <div class="yt-card">
+      <a href="https://youtu.be/pT2ScdDqNGQ" target="_blank" class="yt-thumb-link">
+        <img src="images/thumb-love.jpg" alt="Love Returned Valentines 26" loading="lazy"/>
+        <div class="yt-overlay"></div>
+        <div class="yt-play"><svg viewBox="0 0 24 24" fill="#000" width="26" height="26"><path d="M8 5v14l11-7z"/></svg></div>
+      </a>
+      <div class="yt-label">
+        <span>Love "Returned" — Valentines 26'</span>
+        <span class="platform-tag">YouTube</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reels-label">Viral Instagram Reels</div>
+  <div class="reels-grid">
+
+    <a href="https://www.instagram.com/reel/DTLGmGxlW6K/" target="_blank" class="reel-card fade-in">
+      <img src="images/reel-booth.jpg" alt="VenHub Trade Show" loading="lazy"/>
+      <div class="reel-grad"></div>
+      <div class="reel-top">
+        <span class="reel-views">897K views</span>
+        <div class="reel-ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      </div>
+      <div class="reel-bottom">
+        <div class="reel-play">▶</div>
+        <div class="reel-info">
+          <div class="reel-title">VenHub — Trade Show</div>
+          <div class="reel-sub">@venhub.ai · Viral Reel</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/DRxflIxku3o/" target="_blank" class="reel-card fade-in">
+      <img src="images/reel-store.jpg" alt="VenHub Store Experience" loading="lazy"/>
+      <div class="reel-grad"></div>
+      <div class="reel-top">
+        <span class="reel-views">186K views</span>
+        <div class="reel-ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      </div>
+      <div class="reel-bottom">
+        <div class="reel-play">▶</div>
+        <div class="reel-info">
+          <div class="reel-title">VenHub — Store Experience</div>
+          <div class="reel-sub">@venhub.ai · Viral Reel</div>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/DL_Me1NSrDT/" target="_blank" class="reel-card fade-in">
+      <img src="images/reel-hollywood.jpg" alt="Hollywood VenHub" loading="lazy"/>
+      <div class="reel-grad"></div>
+      <div class="reel-top">
+        <span class="reel-views">526K views</span>
+        <div class="reel-ig-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      </div>
+      <div class="reel-bottom">
+        <div class="reel-play">▶</div>
+        <div class="reel-info">
+          <div class="reel-title">Hollywood VenHub — Now Open</div>
+          <div class="reel-sub">@venhub.ai · Viral Reel</div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="case-section" id="case-study">
+  <div class="section-label">Case Study</div>
+  <div class="case-header">
+    <h2 class="fade-in">VenHub<br>Global.</h2>
+    <div class="fade-in">
+      <p class="case-desc">VenHub came in with minimal social presence and a need to raise capital fast. I built the full content + paid social infrastructure — delivering 10M+ organic impressions and a $2M raise in 14 days.</p>
+      <div class="tag-row">
+        <span class="tag">Content Strategy</span>
+        <span class="tag">Paid Social</span>
+        <span class="tag">Growth</span>
+        <span class="tag">Nasdaq IPO</span>
+        <span class="tag">Email Reactivation</span>
+      </div>
+    </div>
+  </div>
+  <div class="case-metrics fade-in">
+    <div class="case-metric">
+      <div class="case-num"><span class="counter" data-target="10">0</span><span class="case-suf">M+</span></div>
+      <div class="case-mlabel">Total Impressions</div>
+      <div class="case-change">↑ 415.8%</div>
+    </div>
+    <div class="case-metric">
+      <div class="case-num"><span class="counter" data-target="14582">0</span></div>
+      <div class="case-mlabel">Instagram Followers Gained</div>
+      <div class="case-change">↑ 4,090.2%</div>
+    </div>
+    <div class="case-metric">
+      <div class="case-num"><span class="counter" data-target="51572">0</span></div>
+      <div class="case-mlabel">Total Engagements</div>
+      <div class="case-change">↑ 4,662%</div>
+    </div>
+    <div class="case-metric">
+      <div class="case-num"><span class="counter" data-target="2">0</span><span class="case-suf">M</span></div>
+      <div class="case-mlabel">Raised via Paid Social</div>
+      <div class="case-change">14 Days</div>
+    </div>
+  </div>
+  <div class="case-timeline fade-in">
+    <div class="tl-item">
+      <div class="tl-phase">Phase 01 — Foundation</div>
+      <div class="tl-title">Content System Build</div>
+      <div class="tl-desc">Built scalable frameworks across Instagram, TikTok, and YouTube — establishing formats, cadence, and hook architecture that drove consistent reach from day one.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Phase 02 — Scale</div>
+      <div class="tl-title">Organic Domination</div>
+      <div class="tl-desc">Directed video production concept to delivery. Executed Nasdaq IPO bell-day campaign with real-time content. Instagram Reels grew 11,462% in video views.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Phase 03 — Capital</div>
+      <div class="tl-title">$2M in 14 Days</div>
+      <div class="tl-desc">Urgency-driven Meta paid social funnel + email lifecycle reactivation. Rapid creative testing and audience segmentation closed $2M in investor capital in two weeks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-label">Experience</div>
+  <div class="exp-grid">
+    <div class="exp-item fade-in">
+      <div class="exp-period">2025 — 2026</div>
+      <div class="exp-role">Marketing Director</div>
+      <div class="exp-company">VenHub Global Inc. — Los Angeles</div>
+      <ul class="exp-list">
+        <li>Raised $2M in 14 days via Meta paid social + email reactivation</li>
+        <li>10M+ impressions and 4M+ video views in under 6 months</li>
+        <li>Led Nasdaq IPO bell-day campaign with real-time execution</li>
+        <li>Built scalable content systems across IG, TikTok & YouTube</li>
+        <li>Aligned growth strategy with GTM and KPI reporting</li>
+      </ul>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">2023 — 2025</div>
+      <div class="exp-role">Director of Growth</div>
+      <div class="exp-company">MOTH Marketing — Los Angeles</div>
+      <ul class="exp-list">
+        <li>Built and led marketing agency focused on organic acquisition</li>
+        <li>Developed proprietary SMOM™ content framework</li>
+        <li>Advised Metro LA, Nasdaq, Epic Records, Atlantic Records</li>
+        <li>Built repeatable inbound content systems for audience growth</li>
+      </ul>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">2018 — 2022</div>
+      <div class="exp-role">Creative Director</div>
+      <div class="exp-company">KMPND Studios — Los Angeles</div>
+      <ul class="exp-list">
+        <li>Led video production teams across shoots, editing, campaigns</li>
+        <li>Scaled personal brands through storytelling & content strategy</li>
+        <li>Clients: Travis Barker, Khalid, Kid Laroi, Lil Nas X, Chief Keef</li>
+        <li>Managed production, events, vendor relations, and P&L</li>
+      </ul>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">2015 — 2018</div>
+      <div class="exp-role">Brand Activations</div>
+      <div class="exp-company">Warner Bros. · Nike · Heineken</div>
+      <ul class="exp-list">
+        <li>Executed large-scale experiential marketing campaigns</li>
+        <li>Events: Coachella, BeautyCon, WB Studio Lot, Las Vegas</li>
+        <li>On-site content capture and production at major venues</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients-section">
+  <div class="section-label">Brands & Clients</div>
+  <h3 class="clients-hed fade-in">Worked with the best.</h3>
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <span class="client-name">NASDAQ</span><span class="client-name">METRO LA</span><span class="client-name">EPIC RECORDS</span><span class="client-name">ATLANTIC RECORDS</span><span class="client-name">WARNER BROS</span><span class="client-name">NIKE</span><span class="client-name">HEINEKEN</span><span class="client-name">VENHUB</span>
+      <span class="client-name">NASDAQ</span><span class="client-name">METRO LA</span><span class="client-name">EPIC RECORDS</span><span class="client-name">ATLANTIC RECORDS</span><span class="client-name">WARNER BROS</span><span class="client-name">NIKE</span><span class="client-name">HEINEKEN</span><span class="client-name">VENHUB</span>
+    </div>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-inner rev">
+      <span class="client-name">TRAVIS BARKER</span><span class="client-name">KHALID</span><span class="client-name">KID LAROI</span><span class="client-name">LIL NAS X</span><span class="client-name">CHIEF KEEF</span><span class="client-name">COACHELLA</span><span class="client-name">BEAUTYCON</span><span class="client-name">MOTH AGENCY</span>
+      <span class="client-name">TRAVIS BARKER</span><span class="client-name">KHALID</span><span class="client-name">KID LAROI</span><span class="client-name">LIL NAS X</span><span class="client-name">CHIEF KEEF</span><span class="client-name">COACHELLA</span><span class="client-name">BEAUTYCON</span><span class="client-name">MOTH AGENCY</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-eye">Available for New Opportunities</div>
+  <h2 class="contact-hed">Let's<br><span class="outline">Build</span><br>Together.</h2>
+  <br>
+  <a href="mailto:jordanmack230@gmail.com" class="contact-email">jordanmack230@gmail.com</a>
+  <br><br>
+  <div class="contact-btns">
+    <a href="https://calendly.com/jordanmack230/30min" target="_blank" class="btn-primary">Book a Call ↗</a>
+    <a href="https://www.linkedin.com/in/jordan-mack-419954400/" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Jordan Mack</span>
+  <span>Los Angeles, CA · 818-967-7920</span>
+</footer>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    const m = document.getElementById('mobileMenu');
+    const h = document.getElementById('hamburger');
+    m.classList.toggle('open');
+    h.classList.toggle('open');
+  }
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // Counter
+  function runCounter(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseFloat(el.dataset.target);
+    const dur = target > 1000 ? 2200 : 1600;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const v = target * ease;
+      el.textContent = target >= 100 ? Math.floor(v).toLocaleString() : Math.floor(v);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = target >= 100 ? target.toLocaleString() : target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  // IG follower count animation
+  function runIgCount(triggered) {
+    if (triggered) return true;
+    const el = document.getElementById('igCount');
+    if (!el) return false;
+    const target = 14582, dur = 2400;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min((now - start) / dur, 1);
+      el.textContent = Math.floor(target * (1 - Math.pow(1 - t, 3))).toLocaleString();
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString();
+    }
+    requestAnimationFrame(step);
+    return true;
+  }
+
+  // Intersection Observer
+  let igDone = false;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+
+      el.classList.add('visible');
+
+      // Counters
+      el.querySelectorAll('.counter').forEach(runCounter);
+
+      // Stat bar
+      if (el.classList.contains('stat-card')) el.classList.add('bar-in');
+
+      // Exp bar
+      if (el.classList.contains('exp-item')) el.classList.add('bar-in');
+
+      // IG graph
+      if (el.closest('.graph-section')) {
+        igDone = runIgCount(igDone);
+        const line = document.getElementById('igLine');
+        if (line && !line.dataset.drawn) {
+          line.dataset.drawn = '1';
+          line.style.transition = 'stroke-dashoffset 2.6s cubic-bezier(0.23,1,0.32,1)';
+          line.style.strokeDashoffset = '0';
+        }
+        // Bars
+        el.querySelectorAll('.metric-bar-fill').forEach(b => {
+          setTimeout(() => { b.style.width = b.dataset.w + '%'; }, 300);
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in, .stat-card, .exp-item').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
